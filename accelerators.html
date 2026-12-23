@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The m-Platform Accelerators — Pinakam Proprietary IP</title>
-  <meta name="description" content="The Pinakam m-Platform: Seven proprietary delivery harnesses deployed by our consultants to eliminate infrastructure boilerplate and compress AI time-to-production." />
+  <meta name="description" content="The Pinakam m-Platform: Eight proprietary delivery harnesses deployed by our consultants to eliminate infrastructure boilerplate, enforce zero-trust governance, and compress AI time-to-production." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -124,6 +124,7 @@
         <a href="#mresilience" style="padding:7px 16px; border-radius:20px; font-size:.8rem; font-weight:700; background:rgba(220,38,38,.2); color:#fca5a5; border:1px solid rgba(220,38,38,.3);">mResilience</a>
         <a href="#mpulse" style="padding:7px 16px; border-radius:20px; font-size:.8rem; font-weight:700; background:rgba(217,119,6,.2); color:#fcd34d; border:1px solid rgba(217,119,6,.3);">mPulse</a>
         <a href="#mflow" style="padding:7px 16px; border-radius:20px; font-size:.8rem; font-weight:700; background:rgba(79,70,229,.2); color:#a5b4fc; border:1px solid rgba(79,70,229,.3);">mFlow</a>
+        <a href="#mguard" style="padding:7px 16px; border-radius:20px; font-size:.8rem; font-weight:700; background:rgba(219,39,119,.2); color:#f9a8d4; border:1px solid rgba(219,39,119,.3);">mGuard</a>
       </div>
     </div>
   </section>
@@ -401,6 +402,46 @@
           <div class="capability-card">
             <h5>Automatic Saga Compensation</h5>
             <p>Built-in transaction rollback semantics ensure partial failures trigger idempotent compensation steps across multi-system actions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08: mGuard -->
+    <div class="harness-detail" id="mguard">
+      <div class="harness-meta" style="--card-color: #db2777;">
+        <div class="harness-number">08</div>
+        <div class="harness-title"><span>m</span>Guard</div>
+        <span class="harness-subtitle">Secretless Credential Brokering & Task Risk Guard</span>
+        <p class="harness-summary">
+          Autonomous agents should never hold raw OAuth tokens, API keys, or broad IAM roles in memory or prompt context.
+          mGuard combines an inline credential-free proxy (built on open-source standards like agentgateway, AWS IAM Credential Broker,
+          HashiCorp Vault, and Biscuit capability attenuation) with a deterministic pre-execution Risk Engine that scores
+          prompt/data taint, tool trajectories, and infrastructure blast radius before any credential is injected at egress.
+        </p>
+        <div class="engagement-context-box">
+          <h4>How We Deploy It in Engagements</h4>
+          <p>Deployed in shadow mode within 48 hours during our 2-Week Diagnostic to uncover credential sprawl and unguarded blast-radius paths—then promoted to active enforcement during FDE delivery to unlock InfoSec production sign-off.</p>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:var(--font-head); font-size:1.15rem; font-weight:800; color:var(--slate-dark); margin-bottom:14px;">Harness Capabilities</h4>
+        <div class="capabilities-grid">
+          <div class="capability-card">
+            <h5>Secretless Egress Injection</h5>
+            <p>Agents authenticate with workload identity (SigV4 / SPIFFE / OIDC); ephemeral tokens are injected strictly at the network boundary—neutralizing prompt-injection key exfiltration.</p>
+          </div>
+          <div class="capability-card">
+            <h5>Task & Blast-Radius Risk Scoring</h5>
+            <p>Evaluates untrusted input taint, action reversibility, target criticality (Prod vs. Dev), wildcard scope, and tool-call trajectory before authorizing execution.</p>
+          </div>
+          <div class="capability-card">
+            <h5>Tiered Execution Routing</h5>
+            <p>Maps risk tiers deterministically: auto-allow scoped credentials, isolate medium-risk runs in mProvision sandboxes, or pause high-risk mutations via mFlow HITL gates.</p>
+          </div>
+          <div class="capability-card">
+            <h5>Pre-Built Compliance Policy Packs</h5>
+            <p>Production-ready Cedar and OPA/Rego policy packs plus attenuated Biscuit task tokens aligned to SOC2 Type II, ISO 27001, HIPAA, GDPR, and EU AI Act controls.</p>
           </div>
         </div>
       </div>
